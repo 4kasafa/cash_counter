@@ -1,3 +1,5 @@
 import Navbar from "./Navbar";
+import Sidebar from "./Sidebar";
+import SidebarItems from "./SidebarItems";
 
-export { Navbar };
+export { Navbar, Sidebar, SidebarItems };

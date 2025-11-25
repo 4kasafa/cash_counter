@@ -1,0 +1,47 @@
+import { ChevronFirst, ChevronLast } from "lucide-react";
+import logo from "/vite.svg";
+import { useSidebar } from "../contexts/SidebarContext";
+
+export default function Sidebar({ children }) {
+  const { isMobile, expand, setIsSidebarOpen, setIsMobileNavOpen } = useSidebar();
+
+  const handleClose = () => {
+    if (isMobile) {
+      setIsMobileNavOpen(false);
+    } else {
+      setIsSidebarOpen((curr) => !curr);
+    }
+  };
+
+  return (
+    <aside className="z-40 h-full">
+      <nav className="h-full flex flex-col bg-white border-r shadow-sm">
+        {/* Top Section */}
+        <div className={`p-4 pb-2 flex ${ expand ? "justify-between" : "flex-col"} items-center`}>
+          <img
+            src={logo}
+            alt=""
+            className="w-8 h-8"
+          />
+          <button
+            onClick={handleClose}
+            className="p-2 rounded-lg bg-gray-50 hover:bg-gray-100"
+          >
+            {isMobile ? (
+              <ChevronFirst />
+            ) : expand ? (
+              <ChevronFirst />
+            ) : (
+              <ChevronLast />
+            )}
+          </button>
+        </div>
+
+        <hr className="my-2 border-gray-200" />
+
+        {/* Navigation Links */}
+        <ul className="flex-1 px-3">{children}</ul>
+      </nav>
+    </aside>
+  );
+}
