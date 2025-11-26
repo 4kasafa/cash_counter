@@ -1,5 +1,5 @@
 import { Printer, Save, Menu } from "lucide-react";
-import { useSidebar } from "../contexts/SidebarContext";
+import { useSidebar } from "../../contexts/SidebarContext";
 
 export default function Navbar() {
   const { setIsMobileNavOpen } = useSidebar();
