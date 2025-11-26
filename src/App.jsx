@@ -1,4 +1,4 @@
-import { Navbar, Sidebar, SidebarItems } from "./components";
+import { Navbar, Sidebar, SidebarItems, Empty } from "./components";
 import { useSidebar } from "./contexts/SidebarContext";
 import { sidebarItems } from "./data/sidebarContent";
 
@@ -35,7 +35,7 @@ function App() {
           <Navbar />
           <main className="flex-1 overflow-y-auto p-6 md:p-8">
             <div className="container mx-auto max-w-4xl">
-              {/* Main Content */}
+              <Empty />
             </div>
           </main>
         </div>
