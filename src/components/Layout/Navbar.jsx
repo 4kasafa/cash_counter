@@ -1,4 +1,4 @@
-import { Printer, Save, Menu } from "lucide-react";
+import { Eraser, Save, Menu } from "lucide-react";
 import { useSidebar } from "../../contexts/SidebarContext";
 
 export default function Navbar() {
@@ -22,8 +22,8 @@ export default function Navbar() {
       {/* right section */}
       <div className="flex items-center gap-3">
         <button className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400">
-          <Printer size={16} />
-          <span className="hidden sm:inline">PRINT</span>
+          <Eraser size={16} />
+          <span className="hidden sm:inline">CLEAR</span>
         </button>
         <button className="flex items-center sm:gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2">
           <Save size={16} />

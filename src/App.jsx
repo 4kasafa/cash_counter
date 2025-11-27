@@ -1,4 +1,4 @@
-import { Navbar, Sidebar, SidebarItems, Empty } from "./components";
+import { Navbar, Sidebar, SidebarItems } from "./components";
 import { useSidebar } from "./contexts/SidebarContext";
 import { sidebarItems } from "./data/sidebarContent";
 
@@ -34,15 +34,15 @@ function App() {
         <div className="flex-1 flex flex-col overflow-hidden">
           <Navbar />
           <main className="flex-1 overflow-y-auto p-6 md:p-8">
-            <div className="container mx-auto max-w-4xl">
-              <Empty />
+            <div className="container mx-auto max-w-4xls">
+              {/* Main Content Goes Here */}
             </div>
           </main>
         </div>
       </div>
       {isMobile && isMobileNavOpen && (
         <div className="fixed inset-0 z-30 flex">
-          <div className="w-4/5 max-w-xs h-full">
+          <div className="w-4/5 max-w-xs h-full transform translate-x-0 transition-transform duration-300 ease-in-out">
             <Sidebar lastItems={renderedLastItems}>{sidebarContent}</Sidebar>
           </div>
           <div

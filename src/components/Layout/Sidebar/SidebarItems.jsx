@@ -1,14 +1,15 @@
 import { useSidebar } from "../../../contexts/SidebarContext";
 
 export default function SidebarItems({ icon, text }) {
-  const { expand } = useSidebar();
+  const { expand, setIsMobileNavOpen } = useSidebar();
 
   return (
     <li
+      onClick={() => setIsMobileNavOpen(false)}
       className={`
-        relative flex items-center py-2 px-3 
+        relative flex items-center py-2 px-3 mb-2
         font-medium rounded-md cursor-pointer
-        transition-colors group hover:bg-indigo-50 text-gray-600 hover:text-indigo-700
+        transition-colors group hover:bg-indigo-50 text-gray-600 hover:text-indigo-700 active:bg-indigo-50 active:text-indigo-700
     `}
     >
       {icon}

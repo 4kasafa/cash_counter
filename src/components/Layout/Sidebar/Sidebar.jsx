@@ -17,11 +17,11 @@ export default function Sidebar({ children, lastItems }) {
     <aside className="z-40 h-full">
       <nav className="h-full flex flex-col bg-white border-r shadow-sm">
         {/* Top Section */}
-        <div className={`p-4 pb-2 flex ${ expand ? "justify-between" : "flex-col" } items-center`}>
+        <div className={`px-4 py-3 flex ${ expand ? "justify-between" : "flex-col" } items-center`}>
           <img
             src={logo}
             alt=""
-            className={`h-8 w-8 ${expand ? "" : "mb-4"}`}
+            className={`w-8 ${expand ? "" : "mb-4"}`}
           />
           <button
             onClick={handleClose}
@@ -37,7 +37,7 @@ export default function Sidebar({ children, lastItems }) {
           </button>
         </div>
 
-        <hr className="my-2 border-gray-200" />
+        <hr className="mb-2 border-gray-200" />
 
         {/* Navigation Links */}
         <ul className="flex-1 px-3">{children}</ul>
