@@ -1,4 +1,4 @@
-import { Eraser, Save, Menu } from "lucide-react";
+import { Eraser, Save, Menu, EllipsisVertical } from "lucide-react";
 import { useSidebar } from "../../contexts/SidebarContext";
 
 export default function Navbar() {
@@ -23,11 +23,16 @@ export default function Navbar() {
       <div className="flex items-center gap-3">
         <button className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400">
           <Eraser size={16} />
-          <span className="hidden sm:inline">CLEAR</span>
+          <span className="hidden sm:inline">Clear</span>
         </button>
         <button className="flex items-center sm:gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2">
           <Save size={16} />
-          <span className="hidden sm:inline">SAVE</span>
+          <span className="hidden sm:inline">Save</span>
+        </button>
+        <button className="text-gray-500 hover:text-gray-800
+        hover:bg-gray-200 p-2 rounded-full
+        active:text-gray-800 transition-colors duration-200">
+          <EllipsisVertical size={16} />
         </button>
       </div>
     </nav>
