@@ -1,11 +1,21 @@
 import { useSidebar } from "../../../contexts/SidebarContext";
 
-export default function SidebarItems({ icon, text }) {
+export default function SidebarItems({ icon, text, action, onOpenModal }) {
+
   const { expand, setIsMobileNavOpen } = useSidebar();
+
+  const handleClick = () => {
+    setIsMobileNavOpen(false);
+
+    if (action === "openModal") {
+      onOpenModal?.(text);
+    }
+
+  };
 
   return (
     <li
-      onClick={() => setIsMobileNavOpen(false)}
+      onClick={handleClick}
       className={`
         relative flex items-center py-2 px-3 mb-2
         font-medium rounded-md cursor-pointer

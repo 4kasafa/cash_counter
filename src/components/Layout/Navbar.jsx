@@ -4,7 +4,7 @@ import { useSidebar } from "../../contexts/SidebarContext";
 export default function Navbar() {
   const { setIsMobileNavOpen } = useSidebar();
   return (
-    <nav className="bg-white shadow-sm px-4 py-3 flex items-center justify-between">
+    <nav className="bg-white shadow-sm pl-4 pr-2 py-3 flex items-center justify-between">
       {/* left Section */}
       <div className="flex items-center gap-4">
         <button
@@ -31,7 +31,8 @@ export default function Navbar() {
         </button>
         <button className="text-gray-500 hover:text-gray-800
         hover:bg-gray-200 p-2 rounded-full
-        active:text-gray-800 transition-colors duration-200">
+        active:text-gray-800
+        active:bg-gray-200 transition-colors duration-200">
           <EllipsisVertical size={16} />
         </button>
       </div>

@@ -25,7 +25,7 @@ export default function Sidebar({ children, lastItems }) {
           />
           <button
             onClick={handleClose}
-            className="p-2 rounded-lg bg-gray-50 hover:bg-gray-100"
+            className="p-2 rounded-full hover:bg-gray-200 active:bg-gray-300 transition-colors duration-200"
           >
             {isMobile ? (
               <ChevronFirst />
