@@ -1,69 +1,61 @@
-import React, { useState, useMemo } from 'react';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { vi } from 'vitest';
 import DenomRow from './DenomRow';
 
-const denominationsData = [
-  { id: 1, value: 100000 },
-  { id: 2, value: 50000 },
-  { id: 3, value: 20000 },
-  { id: 4, value: 10000 },
-  { id: 5, value: 5000 },
-  { id: 6, value: 2000 },
-  { id: 7, value: 1000 },
-];
+describe('DenomRow', () => {
+  const updateCount = vi.fn();
 
-function DenomRowTest() {
-  const [quantities, setQuantities] = useState(
-    denominationsData.reduce((acc, denom) => {
-      acc[denom.id] = 0;
-      return acc;
-    }, {})
-  );
+  it('renders correctly', () => {
+    render(<DenomRow denomination={100} count={5} updateCount={updateCount} />);
+    
+    expect(screen.getByText('100')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('5')).toBeInTheDocument();
+    expect(screen.getByText('=')).toBeInTheDocument();
+    expect(screen.getByText('500')).toBeInTheDocument();
+  });
 
-  const handleQtyChange = (id, newQty) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [id]: newQty,
-    }));
-  };
+  it('calls updateCount with the correct value when the plus button is clicked', () => {
+    render(<DenomRow denomination={100} count={5} updateCount={updateCount} />);
+    
+    const plusButton = screen.getByRole('button', { name: /plus/i });
+    fireEvent.click(plusButton);
+    
+    expect(updateCount).toHaveBeenCalledWith(100, 6);
+  });
 
-  const totalValue = useMemo(() => {
-    return denominationsData.reduce((acc, denom) => {
-      return acc + denom.value * quantities[denom.id];
-    }, 0);
-  }, [quantities]);
-  
-  const formatNumber = (num) => {
-    return new Intl.NumberFormat('id-ID').format(num);
-  }
+  it('calls updateCount with the correct value when the minus button is clicked', () => {
+    render(<DenomRow denomination={100} count={5} updateCount={updateCount} />);
+    
+    const minusButton = screen.getByRole('button', { name: /minus/i });
+    fireEvent.click(minusButton);
+    
+    expect(updateCount).toHaveBeenCalledWith(100, 4);
+  });
 
-  return (
-    <div className="bg-gray-100 min-h-screen">
-      <div className="max-w-3xl mx-auto">
-        <div className="">
-          <div className="space-y-4">
-            {denominationsData.map((denom) => (
-              <DenomRow
-                key={denom.id}
-                denomination={denom.value}
-                qty={quantities[denom.id]}
-                onQtyChange={(newQty) => handleQtyChange(denom.id, newQty)}
-                currencySymbol="Rp"
-                localeMap="id-ID"
-              />
-            ))}
-          </div>
-          <div className="mt-8 pt-6 border-t-2 border-gray-200">
-            <div className="flex justify-between items-center">
-              <span className="text-xl font-bold text-gray-800">Total</span>
-              <span className="text-2xl font-bold text-blue-600">
-                Rp{formatNumber(totalValue)}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+  it('does not allow the count to go below zero', () => {
+    render(<DenomRow denomination={100} count={0} updateCount={updateCount} />);
+    
+    const minusButton = screen.getByRole('button', { name: /minus/i });
+    fireEvent.click(minusButton);
+    
+    expect(updateCount).toHaveBeenCalledWith(100, 0);
+  });
 
-export default DenomRowTest;
+  it('calls updateCount with the correct value when the input is changed', () => {
+    render(<DenomRow denomination={100} count={5} updateCount={updateCount} />);
+    
+    const input = screen.getByDisplayValue('5');
+    fireEvent.change(input, { target: { value: '10' } });
+    
+    expect(updateCount).toHaveBeenCalledWith(100, 10);
+  });
+
+  it('handles invalid input correctly', () => {
+    render(<DenomRow denomination={100} count={5} updateCount={updateCount} />);
+    
+    const input = screen.getByDisplayValue('5');
+    fireEvent.change(input, { target: { value: 'abc' } });
+    
+    expect(updateCount).toHaveBeenCalledWith(100, 0);
+  });
+});
